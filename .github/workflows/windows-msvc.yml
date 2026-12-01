@@ -39,11 +39,14 @@ jobs:
           DAILY_BUILD: 1
         run: ./ports/ci/windows-msvc/deploy.bat
 
-      - name: Upload MSVC Build Artifact
+      - name: Upload MSVC build artifact
         if: always()
-        uses: actions/upload-artifact@v7
+        uses: actions/upload-artifact@v4
         with:
-          name: windows-msvc-${{ github.run_number }}
+          name: windows-msvc-build
           path: |
-            build/Release/**
+            build/
+            ports/ci/windows-msvc/build/
+            ports/ci/windows-msvc/deploy/
           if-no-files-found: warn
+          retention-days: 14
